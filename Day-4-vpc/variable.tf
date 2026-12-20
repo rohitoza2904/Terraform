@@ -10,10 +10,10 @@ variable "instance_type" {
   default = "t3.micro"
 }
 
-variable "sg" {
-  default = "sg-097fc27c766d0e59f"
-}
 
+# variable "sg" {
+#   default = "sg-097fc27c766d0e59f"
+# }
 variable "volume_size" {
   default = 8
 }

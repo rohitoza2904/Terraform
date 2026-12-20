@@ -44,7 +44,7 @@ resource "aws_eip" "nat_eip" {
 }
 
 
-resource "aws_nate_gateway" "nat_gateway" {
+resource "aws_nat_gateway" "nat_gateway" {
   subnet_id = aws_subnet.public_subnet.id
   allocation_id = aws_eip.nat_eip.id
   tags = {
@@ -56,9 +56,9 @@ resource "aws_nate_gateway" "nat_gateway" {
 
 resource "aws_route_table" "public_rt" {
   vpc_id = aws_vpc.my_vpc.id
-  route = {
-    gateway_id = aws_internet_gate.IGW.id
-    cidr_block = "0.0.0.0/0"
+  route {
+      gateway_id = aws_internet_gateway.IGW.id
+      cidr_block = "0.0.0.0/0"
   }
 
   tags = {
@@ -75,9 +75,9 @@ resource "aws_route_table_association" "public_rt_assoc" {
 
 resource "aws_route_table" "private_rt" {
  vpc_id = aws_vpc.my_vpc.id
- route = {
-  nat_gateway_id = aws_nat_gateway.nat_gateway.id
-  cidr_block = "0.0.0.0/0"
+ route {
+    nat_gateway_id = aws_nat_gateway.nat_gateway.id
+    cidr_block = "0.0.0.0/0"
  } 
  tags = {
    Name = "private_rt"
@@ -120,7 +120,7 @@ resource "aws_instance" "public_instance" {
   instance_type = var.instance_type
   key_name = var.key_name
   count = 2
-  vpc_security_group_ids = [var.sg]
+  vpc_security_group_ids = [aws_security_group.sg.id]
   subnet_id = aws_subnet.public_subnet.id
   associate_public_ip_address = true
   user_data = file("/root/Terraform/Day-4-vpc/user_data.sh")
@@ -142,7 +142,7 @@ resource "aws_instance" "private_instance" {
   ami = var.ami
   instance_type = var.instance_type
   key_name = var.key_name
-  vpc_security_group_ids = [var.sg]
+  vpc_security_group_ids = [aws_security_group.sg.id]
   subnet_id = aws_subnet.private_subnet.id
   depends_on = [ aws_instance.public_instance ]
   root_block_device {
