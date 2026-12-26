@@ -3,7 +3,7 @@ resource "aws_instance" "ec2" {
     key_name = "key1"
     instance_type = "t3.micro"
     tags = {
-      Name = server
+      Name = "instance"
     }
   
 }
