@@ -4,7 +4,7 @@ module "vpc" {
     public_cidr = var.public_cidr
     private_cidr = var.private_cidr
     public_az = var.public_az
-    private_az = var.private.az
+    private_az = var.private_az
   
 }
 
