@@ -30,6 +30,7 @@ resource "aws_security_group" "sg" {
 resource "aws_lb_target_group" "tg" {
   name = "tg"
   port = 80
+  vpc_id = data.aws_vpc.default.id
   protocol = "HTTP"
   health_check {
     path = "/"
@@ -70,7 +71,7 @@ resource "aws_launch_template" "lt" {
   image_id = "ami-0d95ab50794462f60"
   key_name = "key1"
   instance_type = "t3.micro"
-  vpc_security_group_ids = [aws_security_group.sg]
+  vpc_security_group_ids = [aws_security_group.sg.id]
   user_data = filebase64("/root/Terraform/Day-5-alb-asg/user_data.sh")
   
 }
